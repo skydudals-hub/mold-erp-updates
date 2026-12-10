@@ -1,7 +1,3 @@
-/**
- * 중소 제조업 경리·총무 무료 엑셀(.xlsx) 서식 20종 카탈로그
- * - 100% 자체 제작 · A4 맞춤 인쇄 · 자동 수식 포함
- */
 window.FREE_FORMS_DATA = [
   {
     "file": "forms/01_재직증명서.xlsx",
@@ -9,9 +5,9 @@ window.FREE_FORMS_DATA = [
     "category": "hr",
     "categoryLabel": "👥 인사·증명서",
     "icon": "📄",
-    "title": "재직증명서 양식",
-    "desc": "직원 은행 대출·관공서 제출용 표준 재직증명서. 회사명·직인란 A4 1장 맞춤.",
-    "badge": "무료 서식",
+    "title": "재직증명서",
+    "desc": "직원 은행 대출·관공서 제출용 표준 재직증명서. 회사 정보·직인란 자동 기입.",
+    "badge": "회사정보 자동",
     "sizeKb": 5.9
   },
   {
@@ -20,9 +16,9 @@ window.FREE_FORMS_DATA = [
     "category": "hr",
     "categoryLabel": "👥 인사·증명서",
     "icon": "📑",
-    "title": "경력증명서 양식",
+    "title": "경력증명서",
     "desc": "재직자·퇴직자의 상세 근무 기간·부서·담당 업무를 증명하는 표준 경력증명서.",
-    "badge": "무료 서식",
+    "badge": "회사정보 자동",
     "sizeKb": 6.1
   },
   {
@@ -31,10 +27,10 @@ window.FREE_FORMS_DATA = [
     "category": "hr",
     "categoryLabel": "👥 인사·증명서",
     "icon": "📝",
-    "title": "사직서 양식 (결재란 포함)",
+    "title": "사직서",
     "desc": "퇴사 희망일, 사직 사유, 업무 인수인계·비품 반납 서약 문구가 포함된 표준 사직서.",
     "badge": "결재란 포함",
-    "sizeKb": 6.0
+    "sizeKb": 6.1
   },
   {
     "file": "forms/04_연차휴가신청서.xlsx",
@@ -54,8 +50,8 @@ window.FREE_FORMS_DATA = [
     "categoryLabel": "👥 인사·증명서",
     "icon": "✍️",
     "title": "표준 근로계약서 (정규직)",
-    "desc": "근로기준법 필수 기재 항목(근로시간·휴일·임금·연차·4대보험)을 A4 1장에 정리.",
-    "badge": "법정 필수항목",
+    "desc": "근로기준법 필수 기재 항목(근로시간·휴일·임금·연차·4대보험) A4 1장 맞춤.",
+    "badge": "회사정보 자동",
     "sizeKb": 6.4
   },
   {
@@ -64,8 +60,8 @@ window.FREE_FORMS_DATA = [
     "category": "hr",
     "categoryLabel": "👥 인사·증명서",
     "icon": "💵",
-    "title": "급여명세서 (4대보험·실수령액 자동수식)",
-    "desc": "기본급과 수당만 입력하면 국민연금·건강·장기요양·고용보험·실수령액이 자동 계산됩니다.",
+    "title": "급여명세서 (4대보험 자동수식)",
+    "desc": "기본급과 수당만 입력하면 4대보험·세액·실수령액이 자동 계산되는 개인별 명세서.",
     "badge": "자동 수식",
     "sizeKb": 6.2
   },
@@ -86,10 +82,32 @@ window.FREE_FORMS_DATA = [
     "category": "hr",
     "categoryLabel": "👥 인사·증명서",
     "icon": "⏰",
-    "title": "월간 출근부 · 근태관리표 (자동집계)",
-    "desc": "1~31일 출근·연차·반차·결근 기호를 입력하면 개인별 합계가 COUNTIF 수식으로 자동 집계.",
+    "title": "월간 출근부 · 근태관리표",
+    "desc": "1~31일 출근·연차·반차·결근 기호 입력 시 개인별 합계가 COUNTIF로 자동 집계.",
     "badge": "자동 수식",
     "sizeKb": 7.1
+  },
+  {
+    "file": "forms/25_월간급여대장_총괄.xlsx",
+    "filename": "25_월간급여대장_총괄.xlsx",
+    "category": "hr",
+    "categoryLabel": "👥 인사·증명서",
+    "icon": "📊",
+    "title": "월간 급여대장 (전 직원 총괄)",
+    "desc": "매달 세무사 전달용! 전 직원 기본급·수당·4대보험·실수령액 총괄 자동 계산표.",
+    "badge": "자동 수식",
+    "sizeKb": 6.9
+  },
+  {
+    "file": "forms/29_경조사비신청서.xlsx",
+    "filename": "29_경조사비신청서.xlsx",
+    "category": "hr",
+    "categoryLabel": "👥 인사·증명서",
+    "icon": "💐",
+    "title": "경조사비·경조휴가 신청서",
+    "desc": "직원 결혼·출산·조의금 지급 및 경조휴가·증빙 결재용 표준 서식.",
+    "badge": "결재란 포함",
+    "sizeKb": 6.1
   },
   {
     "file": "forms/09_지출결의서_자동합계.xlsx",
@@ -97,7 +115,7 @@ window.FREE_FORMS_DATA = [
     "category": "accounting",
     "categoryLabel": "💰 경리·회계",
     "icon": "🧾",
-    "title": "지출결의서 (자동합계 · 결재란)",
+    "title": "지출결의서 (자동합계)",
     "desc": "중소기업 경리 사용 빈도 1위! 소모품·경비·법인카드 지출 품의 및 대표이사 결재용.",
     "badge": "자동 수식",
     "sizeKb": 6.4
@@ -108,7 +126,7 @@ window.FREE_FORMS_DATA = [
     "category": "accounting",
     "categoryLabel": "💰 경리·회계",
     "icon": "📋",
-    "title": "구매 품의서 / 기안서 (VAT 자동계산)",
+    "title": "구매 품의서 / 기안서",
     "desc": "자재·장비·비품 구매 전 사전 결재용. 수량×단가와 부가세 10% 포함 총액 자동 계산.",
     "badge": "자동 수식",
     "sizeKb": 6.3
@@ -120,7 +138,7 @@ window.FREE_FORMS_DATA = [
     "categoryLabel": "💰 경리·회계",
     "icon": "🚗",
     "title": "출장비 (여비교통비) 정산서",
-    "desc": "현장 A/S·납품 출장 시 유류비·통행료·숙박비·식대와 가지급금 차액까지 자동 정산.",
+    "desc": "현장 A/S·납품 출장 시 유류비·통행료·숙박비·식대와 가지급금 차액 자동 정산.",
     "badge": "자동 수식",
     "sizeKb": 6.3
   },
@@ -130,10 +148,10 @@ window.FREE_FORMS_DATA = [
     "category": "accounting",
     "categoryLabel": "💰 경리·회계",
     "icon": "📒",
-    "title": "현금출납부 / 일일 자금일보 (자동잔액)",
+    "title": "현금출납부 / 일일 자금일보",
     "desc": "이월 잔액과 입출금 내역을 적으면 매일의 시재 잔액이 자동으로 누적 계산됩니다.",
     "badge": "자동 수식",
-    "sizeKb": 6.4
+    "sizeKb": 6.5
   },
   {
     "file": "forms/13_입금표_영수증.xlsx",
@@ -142,7 +160,7 @@ window.FREE_FORMS_DATA = [
     "categoryLabel": "💰 경리·회계",
     "icon": "💳",
     "title": "입금표 · 간이영수증",
-    "desc": "현금·계좌이체 수금 확인용 입금표. 수량·단가 입력 시 한글 금액 표기와 합계 자동 완성.",
+    "desc": "현금·계좌이체 수금 확인용 입금표. 수량·단가 입력 시 합계 자동 완성 및 회사명 자동기입.",
     "badge": "자동 수식",
     "sizeKb": 6.3
   },
@@ -152,10 +170,32 @@ window.FREE_FORMS_DATA = [
     "category": "accounting",
     "categoryLabel": "💰 경리·회계",
     "icon": "🏦",
-    "title": "법인카드 월별 사용내역서 (공제/불공제)",
+    "title": "법인카드 월별 사용내역서",
     "desc": "합계 금액과 공제/불공제 여부만 고르면 공급가액과 부가세가 자동 분리 계산됩니다.",
     "badge": "자동 수식",
-    "sizeKb": 6.4
+    "sizeKb": 6.5
+  },
+  {
+    "file": "forms/22_거래명세서_엑셀표준.xlsx",
+    "filename": "22_거래명세서_엑셀표준.xlsx",
+    "category": "accounting",
+    "categoryLabel": "💰 경리·회계",
+    "icon": "🧾",
+    "title": "거래명세서 (엑셀 표준 양식)",
+    "desc": "외부 공유용 빈 엑셀 거래명세서(공급가·VAT 자동). 우리 회사 정보·입금계좌 자동 기입.",
+    "badge": "회사정보 자동",
+    "sizeKb": 6.6
+  },
+  {
+    "file": "forms/28_법인카드수령확인서_서약서.xlsx",
+    "filename": "28_법인카드수령확인서_서약서.xlsx",
+    "category": "accounting",
+    "categoryLabel": "💰 경리·회계",
+    "icon": "💳",
+    "title": "법인카드 수령확인서·사용서약서",
+    "desc": "직원에게 법인카드 지급 시 월 한도·개인사용 금지·분실 책임 서명을 받는 서식.",
+    "badge": "결재란 포함",
+    "sizeKb": 6.1
   },
   {
     "file": "forms/15_물품인수증_납품확인서.xlsx",
@@ -165,7 +205,7 @@ window.FREE_FORMS_DATA = [
     "icon": "📦",
     "title": "물품 인수증 (납품확인서)",
     "desc": "제조·납품 현장 필수! 품목·규격·수량 합계와 인계자/고객사 인수자 서명란 포함.",
-    "badge": "자동 수식",
+    "badge": "회사정보 자동",
     "sizeKb": 6.2
   },
   {
@@ -174,9 +214,9 @@ window.FREE_FORMS_DATA = [
     "category": "ops",
     "categoryLabel": "📦 영업·납품·총무",
     "icon": "✅",
-    "title": "검수확인서 (시운전 완료 확인서)",
+    "title": "검수확인서 (시운전 완료서)",
     "desc": "설비·금형·제어반 설치 후 외관·배선·시운전·교육 5대 항목 최종 검수 및 대금 청구 근거.",
-    "badge": "제조업 필수",
+    "badge": "회사정보 자동",
     "sizeKb": 6.1
   },
   {
@@ -185,9 +225,9 @@ window.FREE_FORMS_DATA = [
     "category": "ops",
     "categoryLabel": "📦 영업·납품·총무",
     "icon": "🖋️",
-    "title": "위임장 (은행·관공서·계약 대리용)",
+    "title": "위임장 (은행·관공서·계약 대리)",
     "desc": "대표이사 대신 직원이 은행·세무서·관공서 업무를 처리할 때 바로 쓰는 표준 위임장.",
-    "badge": "무료 서식",
+    "badge": "회사정보 자동",
     "sizeKb": 6.0
   },
   {
@@ -197,8 +237,8 @@ window.FREE_FORMS_DATA = [
     "categoryLabel": "📦 영업·납품·총무",
     "icon": "🏢",
     "title": "신규 거래처 등록신청서",
-    "desc": "사업자정보·영업/경리 담당자·세금계산서 이메일·결제계좌를 한 장에 담아 제출하는 양식.",
-    "badge": "무료 서식",
+    "desc": "사업자정보·세금계산서 이메일·결제계좌를 한 장에 담아 제출하는 양식(당사정보 자동).",
+    "badge": "회사정보 자동",
     "sizeKb": 6.1
   },
   {
@@ -207,8 +247,8 @@ window.FREE_FORMS_DATA = [
     "category": "ops",
     "categoryLabel": "📦 영업·납품·총무",
     "icon": "🚘",
-    "title": "업무용 차량운행일지 (세무서 제출용)",
-    "desc": "법인·개인사업자 차량 비용 인정을 위한 국세청 기준 운행기록부. 주행거리·업무비율 자동계산.",
+    "title": "업무용 차량운행일지 (세무용)",
+    "desc": "법인·사업자 차량 비용 인정을 위한 국세청 기준 운행기록부. 주행거리·업무비율 자동계산.",
     "badge": "세무 필수",
     "sizeKb": 6.5
   },
@@ -219,7 +259,7 @@ window.FREE_FORMS_DATA = [
     "categoryLabel": "📦 영업·납품·총무",
     "icon": "🤝",
     "title": "업무 인수인계서",
-    "desc": "경리·총무 담당자 교체 시 세무 일정·계정·비품 목록을 누락 없이 인계하는 표준 실무 양식.",
+    "desc": "경리·총무 담당자 교체 시 세무 일정·계정·비품 목록을 누락 없이 인계하는 표준 양식.",
     "badge": "결재란 포함",
     "sizeKb": 6.2
   },
@@ -229,9 +269,64 @@ window.FREE_FORMS_DATA = [
     "category": "ops",
     "categoryLabel": "📦 영업·납품·총무",
     "icon": "🗒️",
-    "title": "회의록 (주간·월간·프로젝트 회의)",
-    "desc": "회의 일시·장소·참석자, 안건별 논의·결정사항, 담당자·완료기한, 차기 안건을 A4 1장에 깔끔히 기록.",
+    "title": "회의록 (주간·월간·프로젝트)",
+    "desc": "회의 일시·장소·참석자, 안건별 논의·결정사항, 담당자·완료기한, 차기 안건 기록.",
     "badge": "결재란 포함",
     "sizeKb": 6.2
+  },
+  {
+    "file": "forms/23_견적서_엑셀표준.xlsx",
+    "filename": "23_견적서_엑셀표준.xlsx",
+    "category": "ops",
+    "categoryLabel": "📦 영업·납품·총무",
+    "icon": "📐",
+    "title": "견적서 (엑셀 표준 양식)",
+    "desc": "외부 편집용 빈 엑셀 견적서(공급가·VAT 10% 자동). 당사 사업자·연락처 자동 기입.",
+    "badge": "회사정보 자동",
+    "sizeKb": 6.8
+  },
+  {
+    "file": "forms/24_발주서_엑셀표준.xlsx",
+    "filename": "24_발주서_엑셀표준.xlsx",
+    "category": "ops",
+    "categoryLabel": "📦 영업·납품·총무",
+    "icon": "📑",
+    "title": "구매 발주서 (엑셀 표준 양식)",
+    "desc": "협력사 발송용 빈 엑셀 구매발주서(공급가·VAT 자동). 당사 사업자·연락처 자동 기입.",
+    "badge": "회사정보 자동",
+    "sizeKb": 6.6
+  },
+  {
+    "file": "forms/26_하자이행보증각서.xlsx",
+    "filename": "26_하자이행보증각서.xlsx",
+    "category": "ops",
+    "categoryLabel": "📦 영업·납품·총무",
+    "icon": "🛡️",
+    "title": "하자이행보증각서 (하자보증서)",
+    "desc": "설비·금형·제어반 납품 후 잔금 청구 시 고객사가 요구하는 무상 하자보증 확약서.",
+    "badge": "회사정보 자동",
+    "sizeKb": 6.2
+  },
+  {
+    "file": "forms/27_비밀유지서약서_보안서약서.xlsx",
+    "filename": "27_비밀유지서약서_보안서약서.xlsx",
+    "category": "ops",
+    "categoryLabel": "📦 영업·납품·총무",
+    "icon": "🔒",
+    "title": "비밀유지서약서 (보안서약서/NDA)",
+    "desc": "신입사원 입사·외주 협력사 도면 제공 시 기밀 유출 방지를 위한 제조업 필수 서약서.",
+    "badge": "회사정보 자동",
+    "sizeKb": 6.2
+  },
+  {
+    "file": "forms/30_회사비품_자산관리대장.xlsx",
+    "filename": "30_회사비품_자산관리대장.xlsx",
+    "category": "ops",
+    "categoryLabel": "📦 영업·납품·총무",
+    "icon": "🧰",
+    "title": "회사 비품·자산 관리대장",
+    "desc": "사내 PC·측정기·전동공구·장비 구입일·사용자·취득금액 자동 집계 관리표.",
+    "badge": "자동 수식",
+    "sizeKb": 6.7
   }
 ];
