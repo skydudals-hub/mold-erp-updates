@@ -213,13 +213,24 @@ window.FREE_FORMS_DATA = [
     "sizeKb": 6.5
   },
   {
-    "file": "forms/20_업무인수인계서_회의록.xlsx",
-    "filename": "20_업무인수인계서_회의록.xlsx",
+    "file": "forms/20_업무인수인계서.xlsx",
+    "filename": "20_업무인수인계서.xlsx",
     "category": "ops",
     "categoryLabel": "📦 영업·납품·총무",
     "icon": "🤝",
-    "title": "업무 인수인계서 (회의록 겸용)",
-    "desc": "경리·총무 담당자 교체 시 세무 일정·계정·비품 목록을 누락 없이 인계하는 실무 양식.",
+    "title": "업무 인수인계서",
+    "desc": "경리·총무 담당자 교체 시 세무 일정·계정·비품 목록을 누락 없이 인계하는 표준 실무 양식.",
+    "badge": "결재란 포함",
+    "sizeKb": 6.2
+  },
+  {
+    "file": "forms/21_회의록.xlsx",
+    "filename": "21_회의록.xlsx",
+    "category": "ops",
+    "categoryLabel": "📦 영업·납품·총무",
+    "icon": "🗒️",
+    "title": "회의록 (주간·월간·프로젝트 회의)",
+    "desc": "회의 일시·장소·참석자, 안건별 논의·결정사항, 담당자·완료기한, 차기 안건을 A4 1장에 깔끔히 기록.",
     "badge": "결재란 포함",
     "sizeKb": 6.2
   }
