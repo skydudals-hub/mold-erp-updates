@@ -3,15 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>경리·총무 무료 엑셀 서식 자료실 (30종) — AI 경리 프로그램</title>
-  <meta name="description" content="회원가입·결제 없이 클릭 한 번으로 바로 내려받는 중소기업 경리·총무 필수 엑셀(.xlsx) 양식 30종: 재직증명서, 사직서, 물품인수증, 회의록, 지출결의서, 급여명세서, 급여대장, 거래명세서, 견적서, 발주서, 하자보증서, 비밀유지서약서, 차량운행일지 등 A4 1장 맞춤." />
+  <title>경리·총무 무료 엑셀 서식 자료실 (100종) — AI 경리 프로그램</title>
+  <meta name="description" content="회원가입·로그인·결제 없이 클릭 한 번으로 바로 내려받는 중소기업 경리·세무·인사·퇴직·총무 필수 엑셀(.xlsx) 양식 100종: 자금일보, 법인인감대장, 법인카드관리대장, 퇴직금정산서, 재직증명서, 사직서, 회의록, 공문서, 거래명세서, 견적서, 발주서 등 A4 1장 맞춤." />
   <link rel="canonical" href="https://skydudals-hub.github.io/mold-erp-updates/forms.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AI 경리 프로그램" />
-  <meta property="og:title" content="경리·총무 무료 엑셀 서식 자료실 (30종) — AI 경리 프로그램" />
-  <meta property="og:description" content="회원가입·결제 없이 클릭 한 번으로 바로 내려받는 중소기업 경리·총무 필수 엑셀(.xlsx) 양식 30종: 재직증명서, 사직서, 물품인수증, 회의록, 지출결의서, 급여명세서, 급여대장, 거래명세서, 견적서, 발주서, 하자보증서, 비밀유지서약서, 차량운행일지 등 A4 1장 맞춤." />
+  <meta property="og:title" content="경리·총무 무료 엑셀 서식 자료실 (100종) — AI 경리 프로그램" />
+  <meta property="og:description" content="로그인 0초! 경리·자금·세무·인사·퇴직·공문 필수 엑셀 서식 100종 무료 즉시 다운로드." />
   <meta property="og:url" content="https://skydudals-hub.github.io/mold-erp-updates/forms.html" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261211b" />
+  <style>
+    .forms-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 16px;
+    }
+    .forms-search-wrap {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .forms-search-input {
+      padding: 8px 13px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13.5px;
+      width: 280px;
+      font-family: inherit;
+    }
+    .forms-select {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #ffffff;
+      font-family: inherit;
+      color: #1e293b;
+      font-weight: 600;
+    }
+    .view-toggle {
+      display: inline-flex;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .view-toggle button {
+      border: 0;
+      background: #f8fafc;
+      color: #475569;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .view-toggle button.active {
+      background: #2563eb;
+      color: #ffffff;
+    }
+    .forms-table-wrap {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      overflow-x: auto;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .forms-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 13.5px;
+    }
+    .forms-table th {
+      background: #f1f5f9;
+      color: #1e293b;
+      font-weight: 800;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    .forms-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    .forms-table tbody tr:hover {
+      background: #f8fafc;
+    }
+    .forms-table .col-no { width: 58px; text-align: center; color: #64748b; font-weight: 700; }
+    .forms-table .col-cat { width: 145px; white-space: nowrap; }
+    .forms-table .col-badge { width: 105px; text-align: center; white-space: nowrap; }
+    .forms-table .col-dl { width: 126px; text-align: center; white-space: nowrap; }
+    .form-name-main {
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 14.5px;
+      margin-bottom: 2px;
+    }
+    .form-name-sub {
+      color: #64748b;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .xlsx-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #15803d;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 12.5px;
+      padding: 7px 12px;
+      border-radius: 7px;
+      transition: background 0.14s, transform 0.1s;
+    }
+    .xlsx-dl-btn:hover {
+      background: #166534;
+      transform: translateY(-1px);
+    }
+    .xlsx-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 11px;
+      font-weight: 900;
+    }
+    .pager-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .pager-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pager-btn:hover { border-color: #2563eb; color: #2563eb; }
+    .pager-btn.active { background: #2563eb; color: #ffffff; border-color: #2563eb; }
+    .pager-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -21,56 +176,95 @@
         <span class="brand-badge">V1.9.12</span>
       </a>
       <nav class="nav-links">
-        <a href="index.html">홈 · 프로그램 소개</a>
+        <a href="index.html">홈 · 소개</a>
+        <a href="api-guide.html">🔑 AI 키 설정</a>
+        <a href="forms.html" class="active">📂 무료 서식 (100종)</a>
         <a href="updates.html">📋 패치노트</a>
-        <a href="forms.html" class="active">📂 무료 엑셀 서식 (30종)</a>
         <a href="guide.html">🤖 제미나이 경리 팁</a>
-        <a href="supplies.html">🛒 사무·현장 추천 비품</a>
+        <a href="supplies.html">🛒 추천 비품</a>
       </nav>
     </div>
   </header>
 
   <section class="hero" style="padding:44px 0 40px;">
     <div class="container">
-      <div class="hero-tag">📂 회원가입 없음 · 결제 없음 · 100% 자체 제작 A4 1페이지 맞춤 엑셀(.xlsx)</div>
-      <h1 style="font-size:30px; margin-bottom:10px;">경리 · 총무 필수 무료 엑셀 서식 자료실 (30종)</h1>
+      <div class="hero-tag">📂 로그인 없음 · 결제 없음 · 100% 자체 제작 A4 1페이지 맞춤 엑셀(.xlsx)</div>
+      <h1 style="font-size:30px; margin-bottom:10px;">경리 · 세무 · 인사 · 총무 무료 엑셀 서식 자료실 (100종)</h1>
       <p class="lead" style="margin-bottom:22px;">
-        재직증명서, 사직서, 물품 인수증, 회의록, 지출결의서, 급여명세서, 급여대장, 거래명세서, 견적서, 발주서, 하자보증서, 비밀유지서약서까지 —
-        압축 파일 풀 필요 없이 원하는 서식만 클릭해 즉시 엑셀(.xlsx)로 내려받으세요.
+        자금일보·경리월계표·법인인감대장·법인카드 관리대장·접대비 내역서·원천세 현황표·퇴직금 정산서·휴가/휴일근무·공문서·재직증명서·회의록까지 —
+        회원가입이나 압축 해제 없이 한눈에 검색하고 클릭 즉시 엑셀(<code>.xlsx</code>)로 내려받으세요!
       </p>
       <div class="hero-actions">
-        <a href="#formFilterRow" class="btn btn-primary">📂 아래에서 원하는 서식 1클릭 다운로드</a>
-        <a href="supplies.html" class="btn btn-outline-light">🛒 인쇄용 A4 복사지 · 바인더 · 토너 보기</a>
+        <a href="#formFilterRow" class="btn btn-primary">📂 아래 표에서 100종 즉시 검색·다운로드</a>
+        <a href="index.html#download" class="btn btn-outline-light">⬇️ AI 경리 프로그램 무료 받기</a>
+        <a href="supplies.html" class="btn btn-outline-light">🛒 복사지 · 바인더 · 토너 보기</a>
       </div>
     </div>
   </section>
 
-  <main class="section" style="padding-top:32px;">
+  <main class="section" style="padding-top:28px;">
     <div class="container">
-      <div class="info-box" style="margin-bottom:22px;">
-        <strong>✅ 안심하고 자유롭게 사용하세요:</strong> 본 자료실의 모든 엑셀(<code>.xlsx</code>) 서식은 <strong>100% 자체 제작</strong>되어 회사 내 업무용으로 자유롭게 수정·인쇄하실 수 있습니다.
-        (※ 거래명세서·발주서·견적서·원장·부가세 마감표는 <strong>AI 경리 프로그램</strong>에서 DB 연동으로 1초 자동 출력됩니다!)
+      <div class="info-box" style="margin-bottom:20px;">
+        <strong>✅ 저작권 걱정 없이 무료로 사용하세요:</strong> 본 자료실의 엑셀(<code>.xlsx</code>) 서식 100종은 <strong>100% 자체 제작</strong>되었으며, 회원가입 없이 회사 업무용으로 자유롭게 수정·인쇄하실 수 있습니다.
+        (※ <strong>AI 경리 프로그램</strong> 안에서는 우리 회사 상호·사업자번호·대표자·계좌까지 자동 기입됩니다!)
       </div>
 
-      <!-- 검색창 + 카테고리 필터 -->
-      <div style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:18px;">
-        <div class="filter-row" id="formFilterRow" style="margin-bottom:0;">
-          <button type="button" class="filter-chip active" data-cat="all">전체 보기 (30)</button>
-          <button type="button" class="filter-chip" data-cat="hr">👥 인사·증명서 (10)</button>
-          <button type="button" class="filter-chip" data-cat="accounting">💰 경리·회계 (8)</button>
-          <button type="button" class="filter-chip" data-cat="ops">📦 영업·납품·총무 (12)</button>
+      <!-- 5대 카테고리 필터 -->
+      <div class="filter-row" id="formFilterRow" style="margin-bottom:14px;">
+        <button type="button" class="filter-chip active" data-cat="all">전체 보기 (100)</button>
+        <button type="button" class="filter-chip" data-cat="accounting">💰 경리·자금 (24)</button>
+        <button type="button" class="filter-chip" data-cat="tax">🧾 세무·카드 (16)</button>
+        <button type="button" class="filter-chip" data-cat="hr">👥 인사·근태 (25)</button>
+        <button type="button" class="filter-chip" data-cat="retire">📋 퇴직·휴직·서약 (15)</button>
+        <button type="button" class="filter-chip" data-cat="ops">📦 영업·납품·총무 (20)</button>
+      </div>
+
+      <!-- 툴바: 검색 + 정렬 + 페이지당 개수 + 표/카드 전환 -->
+      <div class="forms-toolbar">
+        <div class="forms-search-wrap">
+          <input type="text" id="formSearchInput" class="forms-search-input" placeholder="서식 검색 (예: 자금일보, 퇴직금, 법인인감, 휴가, 공문)" />
+          <select id="formSortSelect" class="forms-select" aria-label="정렬 순서">
+            <option value="no">기본 번호순</option>
+            <option value="alpha">가나다순 정렬</option>
+          </select>
+          <select id="formPageSizeSelect" class="forms-select" aria-label="표시 개수">
+            <option value="30" selected>30개씩 보기</option>
+            <option value="50">50개씩 보기</option>
+            <option value="200">전체 100개 한눈에</option>
+          </select>
         </div>
-        <div style="display:flex; gap:8px; align-items:center;">
-          <input type="text" id="formSearchInput" placeholder="서식 검색 (예: 회의록, 재직, 사직, 인수증, 급여)" style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; width:280px; font-family:inherit;" />
+        <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+          <div id="formCountInfo" style="font-size:13px; color:#334155; font-weight:700;"></div>
+          <div class="view-toggle" id="viewToggle">
+            <button type="button" class="active" data-view="table">📋 표로 보기</button>
+            <button type="button" data-view="card">🗂️ 카드로 보기</button>
+          </div>
         </div>
       </div>
 
-      <div id="formCountInfo" style="font-size:13px; color:#475569; margin-bottom:14px; font-weight:600;"></div>
+      <!-- 고밀도 표 뷰 (기본) -->
+      <div class="forms-table-wrap" id="formTableWrap">
+        <table class="forms-table">
+          <thead>
+            <tr>
+              <th class="col-no">번호</th>
+              <th class="col-cat">분류</th>
+              <th>서식명 · 용도 설명</th>
+              <th class="col-badge">특징</th>
+              <th class="col-dl">엑셀 다운로드</th>
+            </tr>
+          </thead>
+          <tbody id="formTableBody"></tbody>
+        </table>
+      </div>
 
-      <!-- 서식 카드 그리드 -->
-      <div class="grid-3" id="formGrid"></div>
+      <!-- 카드 뷰 (전환 가능) -->
+      <div class="grid-3" id="formCardGrid" style="display:none;"></div>
 
-      <!-- 하단 안내 배너 -->
+      <!-- 페이지네이션 -->
+      <div class="pager-bar" id="formPager"></div>
+
+      <!-- 하단 비품 연결 배너 -->
       <div class="info-box" style="margin-top:32px; background:#f0fdf4; border-color:#86efac; color:#166534;">
         <strong>🖨️ 서식 출력·보관에 필요한 A4 용지, 2공 바인더, 토너가 떨어지셨나요?</strong><br />
         매달 사무실·현장에서 반복 구매하는 필수 비품을 한곳에 정리해 두었습니다.
@@ -87,23 +281,33 @@
       </div>
       <div>
         <a href="index.html" style="text-decoration:none; margin-right:14px;">홈</a>
+        <a href="api-guide.html" style="text-decoration:none; margin-right:14px;">AI 키 설정</a>
+        <a href="forms.html" style="text-decoration:none; margin-right:14px;">무료 서식(100종)</a>
         <a href="updates.html" style="text-decoration:none; margin-right:14px;">패치노트</a>
-        <a href="forms.html" style="text-decoration:none; margin-right:14px;">무료 엑셀 서식(30종)</a>
         <a href="guide.html" style="text-decoration:none; margin-right:14px;">제미나이 경리 팁</a>
-        <a href="supplies.html" style="text-decoration:none;">사무·현장 추천 비품</a>
+        <a href="supplies.html" style="text-decoration:none;">추천 비품</a>
       </div>
     </div>
   </footer>
 
-  <script src="forms-data.js"></script>
+  <script src="forms-data.js?v=20261211_100"></script>
   <script>
     (function () {
       const items = Array.isArray(window.FREE_FORMS_DATA) ? window.FREE_FORMS_DATA : [];
-      const grid = document.getElementById('formGrid');
       const filterRow = document.getElementById('formFilterRow');
       const searchInput = document.getElementById('formSearchInput');
+      const sortSelect = document.getElementById('formSortSelect');
+      const pageSizeSelect = document.getElementById('formPageSizeSelect');
       const countInfo = document.getElementById('formCountInfo');
+      const viewToggle = document.getElementById('viewToggle');
+      const tableWrap = document.getElementById('formTableWrap');
+      const tableBody = document.getElementById('formTableBody');
+      const cardGrid = document.getElementById('formCardGrid');
+      const pager = document.getElementById('formPager');
+
       let currentCat = 'all';
+      let currentView = 'table';
+      let currentPage = 1;
 
       function esc(str) {
         return String(str || '')
@@ -113,40 +317,98 @@
           .replace(/"/g, '&quot;');
       }
 
-      function render() {
+      function getFilteredSorted() {
         const kw = (searchInput.value || '').trim().toLowerCase();
-        const filtered = items.filter(it => {
+        const list = items.filter(it => {
           const catOk = currentCat === 'all' || it.category === currentCat;
-          const kwOk = !kw || (it.title + ' ' + it.desc + ' ' + it.categoryLabel + ' ' + it.badge).toLowerCase().includes(kw);
+          const kwOk = !kw || (it.title + ' ' + it.desc + ' ' + it.categoryLabel + ' ' + it.badge + ' ' + it.filename).toLowerCase().includes(kw);
           return catOk && kwOk;
         });
+        const sortMode = sortSelect.value || 'no';
+        if (sortMode === 'alpha') {
+          list.sort((a, b) => String(a.title || '').localeCompare(String(b.title || ''), 'ko'));
+        } else {
+          list.sort((a, b) => (a.no || 0) - (b.no || 0));
+        }
+        return list;
+      }
 
-        countInfo.textContent = `표시 중인 서식: 총 ${filtered.length}종 (클릭 즉시 .xlsx 다운로드 · A4 1페이지 인쇄 맞춤)`;
-
-        if (filtered.length === 0) {
-          grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:#64748b;">검색어와 일치하는 서식이 없습니다. 다른 키워드로 검색해 보세요.</div>`;
+      function renderPager(total, pageSize, totalPages) {
+        if (totalPages <= 1) {
+          pager.innerHTML = '';
           return;
         }
+        let html = `<button type="button" class="pager-btn" data-pg="${currentPage - 1}" ${currentPage <= 1 ? 'disabled' : ''}>이전</button>`;
+        for (let p = 1; p <= totalPages; p++) {
+          html += `<button type="button" class="pager-btn ${p === currentPage ? 'active' : ''}" data-pg="${p}">${p}</button>`;
+        }
+        html += `<button type="button" class="pager-btn" data-pg="${currentPage + 1}" ${currentPage >= totalPages ? 'disabled' : ''}>다음</button>`;
+        pager.innerHTML = html;
+      }
 
-        grid.innerHTML = filtered.map(it => `
-          <article class="supply-card">
-            <div>
-              <div class="supply-top">
-                <span style="font-size:26px; line-height:1;">${esc(it.icon)}</span>
-                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
-                  <span class="badge badge-blue">${esc(it.badge)}</span>
-                  <span class="supply-cat">${esc(it.categoryLabel)}</span>
+      function render() {
+        const filtered = getFilteredSorted();
+        const pageSize = parseInt(pageSizeSelect.value, 10) || 30;
+        const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+
+        const startIdx = (currentPage - 1) * pageSize;
+        const slice = filtered.slice(startIdx, startIdx + pageSize);
+
+        countInfo.textContent = `총 ${filtered.length}종 (${currentPage}/${totalPages}페이지)`;
+
+        if (currentView === 'table') {
+          tableWrap.style.display = '';
+          cardGrid.style.display = 'none';
+          if (!slice.length) {
+            tableBody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:32px; color:#64748b;">검색어와 일치하는 서식이 없습니다. 다른 키워드로 검색해 보세요.</td></tr>`;
+          } else {
+            tableBody.innerHTML = slice.map((it, idx) => `
+              <tr>
+                <td class="col-no">${startIdx + idx + 1}</td>
+                <td class="col-cat"><span class="supply-cat">${esc(it.categoryLabel)}</span></td>
+                <td>
+                  <div class="form-name-main">${esc(it.icon)} ${esc(it.title)}</div>
+                  <div class="form-name-sub">${esc(it.desc)}</div>
+                </td>
+                <td class="col-badge"><span class="badge badge-blue">${esc(it.badge)}</span></td>
+                <td class="col-dl">
+                  <a class="xlsx-dl-btn" href="${esc(it.file)}" download="${esc(it.filename)}" title="${esc(it.filename)} (${esc(it.sizeKb)} KB)">
+                    <span class="xlsx-icon">X</span> 엑셀 받기
+                  </a>
+                </td>
+              </tr>
+            `).join('');
+          }
+        } else {
+          tableWrap.style.display = 'none';
+          cardGrid.style.display = '';
+          if (!slice.length) {
+            cardGrid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center; color:#64748b;">검색어와 일치하는 서식이 없습니다.</div>`;
+          } else {
+            cardGrid.innerHTML = slice.map(it => `
+              <article class="supply-card">
+                <div>
+                  <div class="supply-top">
+                    <span style="font-size:24px; line-height:1;">${esc(it.icon)}</span>
+                    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                      <span class="badge badge-blue">${esc(it.badge)}</span>
+                      <span class="supply-cat">${esc(it.categoryLabel)}</span>
+                    </div>
+                  </div>
+                  <h3 class="supply-title">${esc(it.title)}</h3>
+                  <p class="supply-desc">${esc(it.desc)}</p>
+                  <div class="supply-tip" style="border-left-color:#15803d;">파일명: <code>${esc(it.filename)}</code> (${esc(it.sizeKb)} KB)</div>
                 </div>
-              </div>
-              <h3 class="supply-title">${esc(it.title)}</h3>
-              <p class="supply-desc">${esc(it.desc)}</p>
-              <div class="supply-tip" style="border-left-color:#15803d;">파일명: <code>${esc(it.filename)}</code> (${esc(it.sizeKb)} KB)</div>
-            </div>
-            <a class="btn btn-blue supply-btn" href="${esc(it.file)}" download="${esc(it.filename)}">
-              📥 엑셀(.xlsx) 무료 다운로드
-            </a>
-          </article>
-        `).join('');
+                <a class="btn btn-blue supply-btn" style="background:#15803d;" href="${esc(it.file)}" download="${esc(it.filename)}">
+                  📥 엑셀(.xlsx) 무료 다운로드
+                </a>
+              </article>
+            `).join('');
+          }
+        }
+
+        renderPager(filtered.length, pageSize, totalPages);
       }
 
       filterRow.addEventListener('click', function (e) {
@@ -155,10 +417,31 @@
         filterRow.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentCat = btn.getAttribute('data-cat') || 'all';
+        currentPage = 1;
         render();
       });
 
-      searchInput.addEventListener('input', render);
+      viewToggle.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-view]');
+        if (!btn) return;
+        viewToggle.querySelectorAll('button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentView = btn.getAttribute('data-view') || 'table';
+        render();
+      });
+
+      pager.addEventListener('click', function (e) {
+        const btn = e.target.closest('button[data-pg]');
+        if (!btn || btn.disabled) return;
+        currentPage = parseInt(btn.getAttribute('data-pg'), 10) || 1;
+        render();
+        document.getElementById('formFilterRow').scrollIntoView({ behavior: 'smooth' });
+      });
+
+      searchInput.addEventListener('input', function () { currentPage = 1; render(); });
+      sortSelect.addEventListener('change', function () { currentPage = 1; render(); });
+      pageSizeSelect.addEventListener('change', function () { currentPage = 1; render(); });
+
       render();
     })();
   </script>

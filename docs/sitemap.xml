@@ -7,9 +7,15 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://skydudals-hub.github.io/mold-erp-updates/forms.html</loc>
+    <loc>https://skydudals-hub.github.io/mold-erp-updates/api-guide.html</loc>
     <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://skydudals-hub.github.io/mold-erp-updates/forms.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
