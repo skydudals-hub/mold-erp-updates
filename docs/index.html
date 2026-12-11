@@ -75,8 +75,11 @@
         <a href="forms.html" class="btn btn-outline-light">📂 무료 엑셀 서식 100종</a>
         <a href="supplies.html" class="btn btn-outline-light">🛒 추천 비품</a>
       </div>
-      <div style="margin-top:12px; font-size:13px; color:#bfdbfe;">
-        Windows 10 / 11 (64비트) · 회원가입·설치·월 구독료 0원 · 압축 풀고 <strong>실행하기.bat</strong> 더블클릭으로 즉시 시작
+      <div style="margin-top:12px; font-size:13px; color:#bfdbfe; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span>Windows 10 / 11 (64비트) · 회원가입·설치·월 구독료 0원 · 압축 풀고 <strong>실행하기.bat</strong> 더블클릭</span>
+        <a href="stats.html" id="heroLiveStatsPill" style="display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,0.16); border:1px solid rgba(255,255,255,0.32); color:#ffffff; text-decoration:none; padding:3px 11px; border-radius:999px; font-weight:700; font-size:12.5px;">
+          📊 실시간 누적 다운로드 확인 중...
+        </a>
       </div>
 
       <div class="stats-strip">
@@ -179,6 +182,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:18px; margin-bottom:20px;">
             <div>
               <span class="badge badge-blue" style="margin-bottom:8px;">100% 무료 공개 배포 · 최신 V1.9.14</span>
+              <span id="dlSectionLiveBadge" class="badge badge-green" style="margin-bottom:8px; margin-left:6px; display:none;"></span>
               <h2 class="section-title" style="margin-bottom:6px;">미니경리 무료 다운로드</h2>
               <p style="margin:0; color:#475569; font-size:14.5px;">
                 파이썬·DB 별도 설치가 전혀 필요 없는 Windows 무설치 포터블 패키지입니다. (초기 빈 장부 · 개인정보/API키 미포함 클린 배포본)
@@ -290,5 +294,54 @@
   </footer>
   <script src="site-config.js?v=20261211"></script>
   <script src="tracker.js?v=20261211" defer></script>
+  <script>
+    (function () {
+      var pill = document.getElementById('heroLiveStatsPill');
+      var badge = document.getElementById('dlSectionLiveBadge');
+      var state = { dlTotal: null, totalVisits: null, todayVisits: null };
+
+      function renderLiveStats() {
+        var parts = [];
+        if (state.dlTotal !== null) parts.push('📥 누적 다운로드 ' + state.dlTotal.toLocaleString() + '회');
+        if (state.totalVisits !== null) parts.push('👥 총 방문 ' + state.totalVisits.toLocaleString() + '회 (오늘 ' + state.todayVisits.toLocaleString() + '회)');
+        if (!parts.length) return;
+        if (pill) pill.textContent = parts.join(' · ') + ' →';
+        if (badge && state.dlTotal !== null) {
+          badge.textContent = '📥 누적 다운로드 ' + state.dlTotal.toLocaleString() + '회 (GitHub 공식 집계)';
+          badge.style.display = 'inline-block';
+        }
+      }
+
+      fetch('https://api.github.com/repos/skydudals-hub/mold-erp-updates/releases?per_page=100', {
+        headers: { 'Accept': 'application/vnd.github+json' }
+      })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rels) {
+          if (!Array.isArray(rels)) return;
+          var total = 0;
+          rels.forEach(function (rel) {
+            (rel.assets || []).forEach(function (a) { total += Number(a.download_count || 0); });
+          });
+          state.dlTotal = total;
+          renderLiveStats();
+        })
+        .catch(function () {});
+
+      var cfg = window.MINI_SITE_CONFIG || {};
+      var sUrl = String(cfg.scriptUrl || '').trim();
+      if (sUrl && /^https:\/\/script\.google\.com\//i.test(sUrl)) {
+        var sep = sUrl.indexOf('?') >= 0 ? '&' : '?';
+        fetch(sUrl + sep + 'action=stats&cb=' + Date.now())
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || !d.ok) return;
+            state.totalVisits = Number(d.total_visits || 0);
+            state.todayVisits = Number(d.today_visits || 0);
+            renderLiveStats();
+          })
+          .catch(function () {});
+      }
+    })();
+  </script>
 </body>
 </html>

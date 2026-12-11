@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>운영자 전용 통계 대시보드 — 미니경리</title>
+  <title>실시간 다운로드 · 방문 현황 — 미니경리</title>
+  <meta name="description" content="무료 AI 경리 프로그램 미니경리의 GitHub 공식 실시간 누적 다운로드 현황과 방문 통계를 투명하게 공개합니다." />
   <link rel="icon" type="image/png" href="favicon.png?v=1" />
   <link rel="icon" href="favicon.ico?v=1" />
   <link rel="stylesheet" href="styles.css?v=20261211b" />
@@ -122,22 +122,30 @@
       <a class="brand-link" href="index.html">
         <img src="favicon.png?v=1" alt="미니경리" width="28" height="28" style="border-radius:7px; display:block;" />
         <span>미니경리</span>
-        <span class="brand-badge" style="background:#dc2626;">운영자 전용</span>
+        <span class="brand-badge">V1.9.14</span>
       </a>
-      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
-        <button type="button" id="btnReloadStats" class="btn btn-primary" style="padding:7px 14px; font-size:13px;">🔄 지금 새로고침</button>
-        <a href="index.html" class="btn btn-outline-light" style="padding:7px 14px; font-size:13px;">🏠 홈페이지로 돌아가기</a>
-      </div>
+      <nav class="nav-links">
+        <a href="index.html">홈 · 소개</a>
+        <a href="api-guide.html">🔑 AI 키 설정</a>
+        <a href="forms.html">📂 무료 서식 (100종)</a>
+        <a href="updates.html">📋 패치노트</a>
+        <a href="guide.html">🤖 제미나이 경리 팁</a>
+        <a href="supplies.html">🛒 추천 비품</a>
+      </nav>
     </div>
   </header>
 
   <section class="hero" style="padding:36px 0 32px;">
     <div class="container">
-      <div class="hero-tag">🔒 검색엔진 비공개 (noindex) · 메뉴 미노출 · 즐겨찾기 전용 대시보드</div>
-      <h1 style="font-size:28px; margin-bottom:8px;">미니경리 실시간 방문 · 다운로드 통계</h1>
-      <p class="lead" style="margin-bottom:0; font-size:15px;">
-        이 페이지는 홈페이지 메뉴와 검색엔진에 노출되지 않습니다. 즐겨찾기해 두시면 <strong>총 방문자 · 오늘 방문자 · 프로그램 다운로드 수</strong>를 언제든 1초 만에 확인하실 수 있습니다.
+      <div class="hero-tag">📊 GitHub Releases 공식 실시간 집계 · 투명한 다운로드·방문 현황</div>
+      <h1 style="font-size:28px; margin-bottom:8px;">미니경리 실시간 다운로드 · 방문 현황</h1>
+      <p class="lead" style="margin-bottom:16px; font-size:15px;">
+        미니경리는 모든 배포 파일과 누적 다운로드 수를 GitHub 공식 기록으로 투명하게 공개합니다. 안심하고 최신 버전을 내려받아 사용하세요!
       </p>
+      <div class="hero-actions">
+        <a href="https://github.com/skydudals-hub/mold-erp-updates/releases/download/v1.9.14/windows_portable_minigyeongni_v1_9_14.zip" class="btn btn-primary" download>⬇️ 최신 V1.9.14 무료 다운로드 (11.5MB)</a>
+        <button type="button" id="btnReloadStats" class="btn btn-outline-light">🔄 통계 새로고침</button>
+      </div>
     </div>
   </section>
 
@@ -174,9 +182,8 @@
           <span id="visitSyncBadge" class="badge badge-blue">상태 확인 중</span>
         </div>
 
-        <div id="visitNotLinkedBox" class="notice-box" style="display:none;">
-          <strong>📌 방문자 통계(총 방문 · 오늘 방문) 활성화 방법 (1분 완료):</strong><br />
-          구글 시트(<code>sheets.new</code>)의 <strong>[확장 프로그램 → Apps Script]</strong>에 통합 <code>Code.gs</code>를 붙여넣고 <strong>웹 앱(모든 사용자)</strong>으로 배포한 뒤, 발급된 <code>https://script.google.com/macros/s/.../exec</code> 주소만 알려주시면 <strong>총/오늘 방문자 집계 + 피드백 게시판</strong>이 동시에 실시간 작동합니다!
+        <div id="visitNotLinkedBox" class="info-box" style="display:none;">
+          <strong>📊 방문자 집계 준비 중:</strong> 현재 GitHub 공식 <strong>프로그램 다운로드 통계는 아래에서 실시간 집계 중</strong>이며, 일별·페이지별 방문자 통계는 구글 시트 연동 완료 시 자동으로 표시됩니다.
         </div>
 
         <div id="visitChartsArea" style="display:none;">
