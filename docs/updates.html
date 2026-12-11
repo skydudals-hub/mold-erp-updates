@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>업데이트 · 패치노트 전체 이력 — 제조업 AI 경리 자동화</title>
+  <meta name="description" content="제조업 AI 경리·원가 업무 자동화 시스템의 최신 버전 V1.9.12부터 초기 정식 버전까지의 전체 업데이트·패치노트와 기능 개선 내역을 확인하세요." />
+  <link rel="stylesheet" href="styles.css?v=20261211b" />
+  <style>
+    .patch-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .patch-card.is-latest {
+      border: 2px solid #3b82f6;
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 28%);
+    }
+    .patch-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .patch-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .patch-date {
+      font-size: 13px;
+      color: #64748b;
+      font-weight: 600;
+    }
+    .patch-title {
+      margin: 0 0 10px;
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .patch-list {
+      margin: 0;
+      padding-left: 20px;
+      color: #334155;
+      font-size: 14px;
+    }
+    .patch-list li {
+      margin-bottom: 6px;
+      line-height: 1.6;
+    }
+    .patch-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+    .patch-foot a {
+      color: #2563eb;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .patch-foot a:hover { text-decoration: underline; }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #166534;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">
+        <span>🏭 제조업 AI 경리 자동화</span>
+        <span class="brand-badge" id="headerVerBadge">V1.9.12</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">홈 · 프로그램 소개</a>
+        <a href="updates.html" class="active">📋 패치노트</a>
+        <a href="forms.html">📂 무료 엑셀 서식 (30종)</a>
+        <a href="guide.html">경리 실무 가이드</a>
+        <a href="supplies.html">🛒 사무·현장 추천 비품</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" style="padding:44px 0 40px;">
+    <div class="container">
+      <div class="hero-tag">📋 버전별 변경 내역 · 신기능 · 버그 수정 · GitHub 릴리스 자동 연동</div>
+      <h1 style="font-size:30px; margin-bottom:10px;">업데이트 · 패치노트 전체 이력</h1>
+      <p class="lead" style="margin-bottom:22px;">
+        실제 제조업 경리·현장 실무 피드백을 반영해 꾸준히 업데이트하고 있습니다.
+        이미 프로그램을 사용 중이시라면 <strong>프로그램 상단 업데이트 알림 배너 클릭 한 번</strong>으로 기존 데이터 손실 없이 최신 버전으로 자동 업그레이드됩니다.
+      </p>
+      <div class="hero-actions">
+        <a href="https://github.com/skydudals-hub/mold-erp-updates/releases/download/v1.9.12/windows_portable_mold_erp_v1_9_12.zip" class="btn btn-primary" download>⬇️ 최신 V1.9.12 무료 다운로드 (11.2MB)</a>
+        <a href="https://github.com/skydudals-hub/mold-erp-updates/releases" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">🔗 GitHub 릴리스 전체 보기 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <main class="section" style="padding-top:32px;">
+    <div class="container">
+      <div class="info-box" style="margin-bottom:22px;">
+        <strong>🛡️ 안전한 자동 업데이트 방법:</strong><br />
+        • <strong>기존 사용자</strong>: 프로그램 실행 후 상단에 뜨는 <strong>[새 버전 업데이트]</strong> 배너 또는 <strong>[13. 회사정보·백업 → 업데이트 확인]</strong>을 누르면 자동 백업 후 1초 만에 최신 버전으로 전환됩니다.<br />
+        • <strong>비상 시 복구</strong>: 만약 업데이트 중 문제가 생겨 실행이 안 되더라도 폴더 안의 <strong><code>긴급복구_업데이트.bat</code></strong>를 더블클릭하면 내 장부 데이터(<code>data/</code>)를 100% 보존한 채 최신 버전으로 즉시 복구됩니다.
+      </div>
+
+      <!-- 검색창 + 시리즈 필터 + 실시간 동기화 상태 -->
+      <div style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-bottom:16px;">
+        <div class="filter-row" id="patchFilterRow" style="margin-bottom:0;">
+          <button type="button" class="filter-chip active" data-series="all">전체 보기</button>
+          <button type="button" class="filter-chip" data-series="1.9">V1.9.x (최신)</button>
+          <button type="button" class="filter-chip" data-series="1.8">V1.8.x</button>
+          <button type="button" class="filter-chip" data-series="1.7">V1.7.x 이하</button>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+          <input type="text" id="patchSearchInput" placeholder="패치 검색 (예: 서식, 페이징, 발주서, 법인카드, 도장)" style="padding:9px 14px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; width:300px; font-family:inherit;" />
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:16px;">
+        <div id="patchCountInfo" style="font-size:13.5px; color:#475569; font-weight:700;"></div>
+        <div id="liveSyncStatus" class="sync-pill">✅ 최신 패치 이력 로딩 완료</div>
+      </div>
+
+      <!-- 패치노트 목록 -->
+      <div class="changelog-list" id="patchList" style="gap:16px;"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong>제조업 AI 경리·원가 업무 자동화 시스템 공식 안내</strong><br />
+        Windows 11 단독 PC 무설치 포터블 에디션 · 최신 버전 V1.9.12
+      </div>
+      <div>
+        <a href="index.html" style="text-decoration:none; margin-right:14px;">홈</a>
+        <a href="updates.html" style="text-decoration:none; margin-right:14px;">패치노트</a>
+        <a href="forms.html" style="text-decoration:none; margin-right:14px;">무료 엑셀 서식(30종)</a>
+        <a href="guide.html" style="text-decoration:none; margin-right:14px;">경리 실무 가이드</a>
+        <a href="supplies.html" style="text-decoration:none;">사무·현장 추천 비품</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="updates-data.js?v=20261211"></script>
+  <script>
+    (function () {
+      const listEl = document.getElementById('patchList');
+      const filterRow = document.getElementById('patchFilterRow');
+      const searchInput = document.getElementById('patchSearchInput');
+      const countInfo = document.getElementById('patchCountInfo');
+      const syncStatus = document.getElementById('liveSyncStatus');
+      const headerBadge = document.getElementById('headerVerBadge');
+
+      let allNotes = Array.isArray(window.PATCH_NOTES_DATA) ? window.PATCH_NOTES_DATA.slice() : [];
+      let currentSeries = 'all';
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function parseVer(v) {
+        const parts = String(v || '0').replace(/^[vV]/, '').split('.').map(n => parseInt(n, 10) || 0);
+        while (parts.length < 3) parts.push(0);
+        return parts;
+      }
+
+      function compareVerDesc(a, b) {
+        const pa = parseVer(a.version);
+        const pb = parseVer(b.version);
+        for (let i = 0; i < 3; i++) {
+          if (pb[i] !== pa[i]) return pb[i] - pa[i];
+        }
+        return 0;
+      }
+
+      function seriesOf(ver) {
+        const p = parseVer(ver);
+        if (p[0] >= 2) return '1.9';
+        if (p[0] === 1 && p[1] >= 9) return '1.9';
+        if (p[0] === 1 && p[1] === 8) return '1.8';
+        return '1.7';
+      }
+
+      function render() {
+        allNotes.sort(compareVerDesc);
+        const latestVer = allNotes.length ? allNotes[0].version : '1.9.12';
+        if (headerBadge) headerBadge.textContent = 'V' + latestVer;
+
+        const kw = (searchInput.value || '').trim().toLowerCase();
+        const filtered = allNotes.filter(n => {
+          const sOk = currentSeries === 'all' || (n.series || seriesOf(n.version)) === currentSeries;
+          const haystack = [n.version, n.date, n.tag, n.title, ...(n.items || [])].join(' ').toLowerCase();
+          const kOk = !kw || haystack.includes(kw);
+          return sOk && kOk;
+        });
+
+        countInfo.textContent = `표시 중인 업데이트: 총 ${filtered.length}개 버전 (최신 V${latestVer})`;
+
+        if (!filtered.length) {
+          listEl.innerHTML = `<div class="card" style="text-align:center; color:#64748b;">검색어와 일치하는 업데이트 내역이 없습니다.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(n => {
+          const isLatest = n.version === latestVer;
+          const tagUrl = `https://github.com/skydudals-hub/mold-erp-updates/releases/tag/v${encodeURIComponent(n.version)}`;
+          return `
+            <article class="patch-card ${isLatest ? 'is-latest' : ''}">
+              <div class="patch-head">
+                <div class="patch-badges">
+                  <span class="ver-pill" style="${isLatest ? 'background:#2563eb;' : ''}">V${esc(n.version)}</span>
+                  ${isLatest ? '<span class="badge badge-green">최신 버전</span>' : ''}
+                  <span class="badge badge-blue">${esc(n.tag || '업데이트')}</span>
+                </div>
+                <span class="patch-date">배포일: ${esc(n.date || '')}</span>
+              </div>
+              <h2 class="patch-title">${esc(n.title)}</h2>
+              <ul class="patch-list">
+                ${(n.items || []).map(item => `<li>${esc(item)}</li>`).join('')}
+              </ul>
+              <div class="patch-foot">
+                <span>기존 사용자는 프로그램 내 자동 업데이트로 즉시 적용 가능</span>
+                <a href="${tagUrl}" target="_blank" rel="noopener noreferrer">GitHub 릴리스 상세 보기 ↗</a>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      // 신규 GitHub Release가 추후 올라오면 자동으로 최상단에 합쳐 표시
+      async function syncLatestFromGitHub() {
+        try {
+          const res = await fetch('https://api.github.com/repos/skydudals-hub/mold-erp-updates/releases?per_page=15', {
+            headers: { 'Accept': 'application/vnd.github+json' }
+          });
+          if (!res.ok) return;
+          const rels = await res.json();
+          if (!Array.isArray(rels)) return;
+
+          const existingVers = new Set(allNotes.map(n => n.version));
+          let added = 0;
+          for (const rel of rels) {
+            if (rel.draft || rel.prerelease) continue;
+            const ver = String(rel.tag_name || '').replace(/^[vV]/, '').trim();
+            if (!ver || existingVers.has(ver)) continue;
+            const rawLines = String(rel.body || '')
+              .split(/\r?\n/)
+              .map(s => s.trim())
+              .filter(s => s && !/^sha256\s*[:=]/i.test(s));
+            const title = (rawLines[0] || rel.name || ('V' + ver + ' 업데이트')).replace(/^[-*•]\s*/, '');
+            const bullets = rawLines.slice(1).map(s => s.replace(/^[-*•]\s*/, '')).filter(Boolean);
+            allNotes.push({
+              version: ver,
+              series: seriesOf(ver),
+              date: String(rel.published_at || '').slice(0, 10),
+              tag: '✨ 최신 릴리스',
+              title: title,
+              items: bullets.length ? bullets : [title]
+            });
+            existingVers.add(ver);
+            added++;
+          }
+          if (added > 0) {
+            render();
+            syncStatus.textContent = `✅ GitHub 최신 릴리스 ${added}건 자동 반영됨`;
+          } else {
+            syncStatus.textContent = `✅ GitHub 최신 릴리스와 실시간 동기화됨 (총 ${allNotes.length}개 버전)`;
+          }
+        } catch (e) {
+          // 오프라인 또는 API 호출 제한 시 내장 데이터 그대로 유지
+        }
+      }
+
+      filterRow.addEventListener('click', function (e) {
+        const btn = e.target.closest('.filter-chip');
+        if (!btn) return;
+        filterRow.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentSeries = btn.getAttribute('data-series') || 'all';
+        render();
+      });
+
+      searchInput.addEventListener('input', render);
+
+      render();
+      syncLatestFromGitHub();
+    })();
+  </script>
+</body>
+</html>
