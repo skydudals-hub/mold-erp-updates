@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>제조업 사무실·현장 필수 비품·소모품 모음집 — 제조업 AI 경리 자동화</title>
   <meta name="description" content="제조업 경리·총무·현장 담당자가 매달 반복 구매하는 A4 복사지, 토너, 바인더, 탕비실 용품, 작업장갑, 박스테이프, 백업용 외장하드, 영수증 스캐너 추천 모음집입니다." />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261211b" />
 </head>
 <body>
   <header class="site-header">
@@ -57,8 +57,8 @@
         <button type="button" class="filter-chip" data-cat="it">💾 전산·백업</button>
       </div>
 
-      <!-- 비품 카드 그리드 -->
-      <div class="grid-3" id="supplyGrid"></div>
+      <!-- 비품 카드 그리드 (2열 썸네일 배너형) -->
+      <div class="supply-grid" id="supplyGrid"></div>
 
       <!-- 공정위 / 쿠팡 파트너스 필수 고지 문구 (하단 재명기) -->
       <div class="notice-box" style="margin-top:32px;">
@@ -82,7 +82,7 @@
     </div>
   </footer>
 
-  <script src="supplies-data.js?v=20261211"></script>
+  <script src="supplies-data.js?v=20261211b"></script>
   <script>
     (function () {
       const items = Array.isArray(window.OFFICE_SUPPLIES_DATA) ? window.OFFICE_SUPPLIES_DATA : [];
@@ -101,18 +101,30 @@
         const list = cat === 'all' ? items : items.filter(it => it.category === cat);
         grid.innerHTML = list.map(it => `
           <article class="supply-card">
-            <div>
-              <div class="supply-top">
-                <span style="font-size:28px; line-height:1;">${escapeHtml(it.icon)}</span>
-                <span class="supply-cat">${escapeHtml(it.categoryLabel)}</span>
+            <div class="supply-body">
+              <div class="supply-thumb-wrap">
+                <a class="supply-thumb-link" href="${escapeHtml(it.url)}" target="_blank" rel="noopener sponsored" referrerpolicy="unsafe-url" aria-label="${escapeHtml(it.title)} 쿠팡 상품 보기">
+                  <img src="${escapeHtml(it.bannerImg)}" alt="${escapeHtml(it.title)}" width="120" height="240" loading="lazy" />
+                </a>
               </div>
-              <h3 class="supply-title">${escapeHtml(it.title)}</h3>
-              <p class="supply-desc">${escapeHtml(it.desc)}</p>
-              <div class="supply-tip">${escapeHtml(it.tip)}</div>
+              <div class="supply-info">
+                <div>
+                  <div class="supply-top">
+                    <span style="font-size:22px; line-height:1;">${escapeHtml(it.icon)}</span>
+                    <span class="supply-cat">${escapeHtml(it.categoryLabel)}</span>
+                  </div>
+                  <h3 class="supply-title">${escapeHtml(it.title)}</h3>
+                  <p class="supply-desc">${escapeHtml(it.desc)}</p>
+                  <div class="supply-tip">${escapeHtml(it.tip)}</div>
+                </div>
+                <a class="btn btn-blue supply-btn" href="${escapeHtml(it.url)}" target="_blank" rel="noopener sponsored" referrerpolicy="unsafe-url">
+                  🛒 쿠팡에서 최저가 · 로켓배송 보기 →
+                </a>
+              </div>
             </div>
-            <a class="btn btn-blue supply-btn" href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer sponsored">
-              🛒 쿠팡에서 최저가 · 로켓배송 보기 →
-            </a>
+            <div class="supply-disclosure">
+              ※ 이 상품 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+            </div>
           </article>
         `).join('');
       }
