@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>운영자 전용 통계 대시보드 — 미니경리</title>
+  <link rel="icon" type="image/png" href="favicon.png?v=1" />
+  <link rel="icon" href="favicon.ico?v=1" />
+  <link rel="stylesheet" href="styles.css?v=20261211b" />
+  <style>
+    .stats-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .kpi-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-card.accent-blue { border-top: 4px solid #2563eb; }
+    .kpi-card.accent-green { border-top: 4px solid #16a34a; }
+    .kpi-card.accent-indigo { border-top: 4px solid #4f46e5; }
+    .kpi-card.accent-amber { border-top: 4px solid #d97706; }
+    .kpi-label { font-size: 13px; font-weight: 700; color: #64748b; margin-bottom: 6px; }
+    .kpi-num { font-size: 32px; font-weight: 900; color: #0f172a; line-height: 1.15; letter-spacing: -0.02em; }
+    .kpi-sub { font-size: 12px; color: #64748b; margin-top: 6px; }
+    .stats-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .stats-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stats-panel h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .stats-table-wrap { overflow-x: auto; }
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 620px;
+    }
+    .stats-table th {
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+    .stats-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    .stats-table td.num, .stats-table th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .bar-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #2563eb, #38bdf8);
+      border-radius: 999px;
+    }
+    .bar-fill.green { background: linear-gradient(90deg, #15803d, #4ade80); }
+    .day-bars {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      align-items: end;
+      min-height: 140px;
+      padding-top: 14px;
+    }
+    .day-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .day-col-val { font-size: 12px; font-weight: 800; color: #1e3a8a; }
+    .day-col-bar {
+      width: 34px;
+      border-radius: 8px 8px 3px 3px;
+      background: linear-gradient(180deg, #2563eb, #60a5fa);
+      min-height: 6px;
+    }
+    .day-col-lbl { font-size: 11.5px; color: #64748b; font-weight: 600; }
+    @media (max-width: 900px) {
+      .stats-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 520px) {
+      .stats-kpi-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="index.html">
+        <img src="favicon.png?v=1" alt="미니경리" width="28" height="28" style="border-radius:7px; display:block;" />
+        <span>미니경리</span>
+        <span class="brand-badge" style="background:#dc2626;">운영자 전용</span>
+      </a>
+      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+        <button type="button" id="btnReloadStats" class="btn btn-primary" style="padding:7px 14px; font-size:13px;">🔄 지금 새로고침</button>
+        <a href="index.html" class="btn btn-outline-light" style="padding:7px 14px; font-size:13px;">🏠 홈페이지로 돌아가기</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" style="padding:36px 0 32px;">
+    <div class="container">
+      <div class="hero-tag">🔒 검색엔진 비공개 (noindex) · 메뉴 미노출 · 즐겨찾기 전용 대시보드</div>
+      <h1 style="font-size:28px; margin-bottom:8px;">미니경리 실시간 방문 · 다운로드 통계</h1>
+      <p class="lead" style="margin-bottom:0; font-size:15px;">
+        이 페이지는 홈페이지 메뉴와 검색엔진에 노출되지 않습니다. 즐겨찾기해 두시면 <strong>총 방문자 · 오늘 방문자 · 프로그램 다운로드 수</strong>를 언제든 1초 만에 확인하실 수 있습니다.
+      </p>
+    </div>
+  </section>
+
+  <main class="section" style="padding-top:28px;">
+    <div class="container">
+      <!-- 핵심 KPI 4종 -->
+      <div class="stats-kpi-grid">
+        <div class="kpi-card accent-blue">
+          <div class="kpi-label">👥 총 누적 방문</div>
+          <div class="kpi-num" id="kpiTotalVisits">-</div>
+          <div class="kpi-sub" id="kpiTotalVisitsSub">구글 시트 연동 대기 중</div>
+        </div>
+        <div class="kpi-card accent-green">
+          <div class="kpi-label">📅 오늘 방문 (한국시간)</div>
+          <div class="kpi-num" id="kpiTodayVisits">-</div>
+          <div class="kpi-sub" id="kpiTodayVisitsSub">구글 시트 연동 대기 중</div>
+        </div>
+        <div class="kpi-card accent-indigo">
+          <div class="kpi-label">⬇️ 신규 프로그램 다운로드</div>
+          <div class="kpi-num" id="kpiPortableDl">불러오는 중...</div>
+          <div class="kpi-sub" id="kpiPortableDlSub">Windows 포터블 전체 ZIP 누적</div>
+        </div>
+        <div class="kpi-card accent-amber">
+          <div class="kpi-label">🔄 총 누적 다운로드 (전체)</div>
+          <div class="kpi-num" id="kpiGrandDl">불러오는 중...</div>
+          <div class="kpi-sub" id="kpiGrandDlSub">신규 설치 + 자동 업데이트 합계</div>
+        </div>
+      </div>
+
+      <!-- 방문자 통계 영역 (구글 시트 Apps Script 연동) -->
+      <div class="stats-panel">
+        <div class="stats-panel-head">
+          <h2>📈 일별 방문자 추이 (최근 7일) &amp; 인기 페이지 순위</h2>
+          <span id="visitSyncBadge" class="badge badge-blue">상태 확인 중</span>
+        </div>
+
+        <div id="visitNotLinkedBox" class="notice-box" style="display:none;">
+          <strong>📌 방문자 통계(총 방문 · 오늘 방문) 활성화 방법 (1분 완료):</strong><br />
+          구글 시트(<code>sheets.new</code>)의 <strong>[확장 프로그램 → Apps Script]</strong>에 통합 <code>Code.gs</code>를 붙여넣고 <strong>웹 앱(모든 사용자)</strong>으로 배포한 뒤, 발급된 <code>https://script.google.com/macros/s/.../exec</code> 주소만 알려주시면 <strong>총/오늘 방문자 집계 + 피드백 게시판</strong>이 동시에 실시간 작동합니다!
+        </div>
+
+        <div id="visitChartsArea" style="display:none;">
+          <div class="grid-2" style="gap:24px;">
+            <div>
+              <h3 style="margin:0 0 8px; font-size:15px; color:#1e3a8a;">최근 7일 일별 방문수</h3>
+              <div class="day-bars" id="dayBarsContainer"></div>
+            </div>
+            <div>
+              <h3 style="margin:0 0 8px; font-size:15px; color:#1e3a8a;">페이지별 누적 조회수</h3>
+              <div id="pageRankContainer" style="display:flex; flex-direction:column; gap:10px; margin-top:10px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GitHub Releases 공식 실시간 다운로드 통계 -->
+      <div class="stats-panel">
+        <div class="stats-panel-head">
+          <h2>📦 GitHub Releases 공식 실시간 다운로드 내역</h2>
+          <span id="ghSyncBadge" class="badge badge-green">GitHub 공식 실시간 집계</span>
+        </div>
+        <div id="ghSummaryText" style="font-size:13.5px; color:#475569; margin-bottom:14px; font-weight:600;"></div>
+        <div class="stats-table-wrap">
+          <table class="stats-table">
+            <thead>
+              <tr>
+                <th>버전</th>
+                <th>배포일</th>
+                <th>파일명</th>
+                <th>구분</th>
+                <th class="num">다운로드 수</th>
+                <th style="width:150px;">비중</th>
+              </tr>
+            </thead>
+            <tbody id="ghDlTableBody">
+              <tr><td colspan="6" style="text-align:center; padding:24px; color:#64748b;">GitHub에서 다운로드 통계를 불러오는 중입니다...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="site-config.js?v=20261211"></script>
+  <script>
+    (function () {
+      const PAGE_NAMES = {
+        index: '🏠 메인 홈페이지',
+        forms: '📂 무료 엑셀 서식 (100종)',
+        'api-guide': '🔑 AI 키 설정 · 무료 확인',
+        updates: '📋 패치노트',
+        guide: '🤖 제미나이 경리 팁',
+        supplies: '🛒 사무·현장 추천 비품',
+        feedback: '💬 피드백 게시판'
+      };
+
+      function esc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      async function loadGithubDownloads() {
+        const tbody = document.getElementById('ghDlTableBody');
+        const summaryEl = document.getElementById('ghSummaryText');
+        const badgeEl = document.getElementById('ghSyncBadge');
+        try {
+          const res = await fetch('https://api.github.com/repos/skydudals-hub/mold-erp-updates/releases?per_page=100', {
+            headers: { 'Accept': 'application/vnd.github+json' }
+          });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const rels = await res.json();
+
+          let portableTotal = 0;
+          let patchTotal = 0;
+          const rows = [];
+
+          for (const rel of rels) {
+            const tag = rel.tag_name || '';
+            const pubDate = String(rel.published_at || '').slice(0, 10);
+            for (const a of (rel.assets || [])) {
+              const name = a.name || '';
+              const cnt = Number(a.download_count || 0);
+              const isPortable = name.toLowerCase().includes('portable');
+              if (isPortable) portableTotal += cnt;
+              else patchTotal += cnt;
+              rows.push({ tag, pubDate, name, isPortable, cnt });
+            }
+          }
+
+          const grandTotal = portableTotal + patchTotal;
+          const maxCnt = Math.max(1, ...rows.map(r => r.cnt));
+
+          document.getElementById('kpiPortableDl').textContent = portableTotal.toLocaleString() + '회';
+          document.getElementById('kpiPortableDlSub').textContent = '신규 포터블 설치 ZIP 누적';
+          document.getElementById('kpiGrandDl').textContent = grandTotal.toLocaleString() + '회';
+          document.getElementById('kpiGrandDlSub').textContent = `신규 ${portableTotal.toLocaleString()} + 자동업데이트 ${patchTotal.toLocaleString()}`;
+
+          const nowStr = new Date().toLocaleTimeString('ko-KR');
+          summaryEl.textContent = `총 ${rels.length}개 릴리스 · 파일 ${rows.length}건 기준 (조회 시각: ${nowStr})`;
+          badgeEl.textContent = '✅ GitHub 실시간 연동 완료';
+
+          tbody.innerHTML = rows.map(r => {
+            const pct = Math.round((r.cnt / maxCnt) * 100);
+            const typeBadge = r.isPortable
+              ? '<span class="badge badge-green">신규 설치판</span>'
+              : '<span class="badge badge-blue">자동 업데이트</span>';
+            return `
+              <tr>
+                <td><strong>${esc(r.tag)}</strong></td>
+                <td style="color:#64748b;">${esc(r.pubDate)}</td>
+                <td><code>${esc(r.name)}</code></td>
+                <td>${typeBadge}</td>
+                <td class="num"><strong>${r.cnt.toLocaleString()}</strong></td>
+                <td>
+                  <div class="bar-track">
+                    <div class="bar-fill ${r.isPortable ? 'green' : ''}" style="width:${pct}%;"></div>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        } catch (err) {
+          badgeEl.textContent = '⚠️ 조회 오류';
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:#dc2626;">GitHub API 조회 실패 (${esc(err.message)}). 잠시 후 새로고침해 주세요.</td></tr>`;
+        }
+      }
+
+      async function loadVisitStats() {
+        const cfg = window.MINI_SITE_CONFIG || {};
+        const url = String(cfg.scriptUrl || '').trim();
+        const notLinked = document.getElementById('visitNotLinkedBox');
+        const chartsArea = document.getElementById('visitChartsArea');
+        const badge = document.getElementById('visitSyncBadge');
+
+        if (!url) {
+          badge.textContent = '⏳ 구글 시트 연결 대기';
+          notLinked.style.display = '';
+          chartsArea.style.display = 'none';
+          return;
+        }
+
+        try {
+          const sep = url.includes('?') ? '&' : '?';
+          const res = await fetch(url + sep + 'action=stats&cb=' + Date.now());
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data || !data.ok) throw new Error((data && data.error) || '응답 오류');
+
+          const total = Number(data.total_visits || 0);
+          const today = Number(data.today_visits || 0);
+          document.getElementById('kpiTotalVisits').textContent = total.toLocaleString() + '회';
+          document.getElementById('kpiTotalVisitsSub').textContent = '전체 페이지 누적 방문수';
+          document.getElementById('kpiTodayVisits').textContent = today.toLocaleString() + '회';
+          document.getElementById('kpiTodayVisitsSub').textContent = `기준일: ${data.today_date || '오늘'}`;
+
+          badge.textContent = '✅ 구글 시트 실시간 연동 완료';
+          notLinked.style.display = 'none';
+          chartsArea.style.display = '';
+
+          // 최근 7일 일별 막대 차트
+          const days = Array.isArray(data.daily) ? data.daily.slice(-7) : [];
+          const maxDay = Math.max(1, ...days.map(d => Number(d.count || 0)));
+          document.getElementById('dayBarsContainer').innerHTML = days.map(d => {
+            const cnt = Number(d.count || 0);
+            const h = Math.max(6, Math.round((cnt / maxDay) * 100));
+            return `
+              <div class="day-col">
+                <div class="day-col-val">${cnt}</div>
+                <div class="day-col-bar" style="height:${h}px;"></div>
+                <div class="day-col-lbl">${esc(String(d.date || '').slice(5))}</div>
+              </div>
+            `;
+          }).join('') || '<div style="color:#64748b; font-size:13px;">아직 일별 방문 기록이 없습니다.</div>';
+
+          // 페이지별 순위
+          const pages = Array.isArray(data.pages) ? data.pages : [];
+          const maxPg = Math.max(1, ...pages.map(p => Number(p.count || 0)));
+          document.getElementById('pageRankContainer').innerHTML = pages.map(p => {
+            const cnt = Number(p.count || 0);
+            const pct = Math.round((cnt / maxPg) * 100);
+            const label = PAGE_NAMES[p.page] || p.page;
+            return `
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+                  <span style="font-weight:700; color:#1e293b;">${esc(label)}</span>
+                  <span style="font-weight:800; color:#2563eb;">${cnt.toLocaleString()}회</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+              </div>
+            `;
+          }).join('') || '<div style="color:#64748b; font-size:13px;">아직 페이지 조회 기록이 없습니다.</div>';
+        } catch (err) {
+          badge.textContent = '⚠️ 방문통계 연결 오류';
+          notLinked.style.display = '';
+          chartsArea.style.display = 'none';
+        }
+      }
+
+      document.getElementById('btnReloadStats').addEventListener('click', function () {
+        loadGithubDownloads();
+        loadVisitStats();
+      });
+
+      loadGithubDownloads();
+      loadVisitStats();
+    })();
+  </script>
+</body>
+</html>
