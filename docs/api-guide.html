@@ -3,13 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI API 키 등록 및 무료 여부 100% 확인 가이드 — AI 경리 프로그램</title>
-  <meta name="description" content="구글 Gemini API 키를 3분 만에 무료로 발급받아 AI 경리 프로그램에 심는 방법과, 내 키가 진짜 0원 무료(Free) 상태인지·카드 자동결제가 묶여있지 않은지 100% 확인하는 상세 가이드입니다." />
+  <title>제미나이(Gemini) AI API 키 등록 · 무료(0원) 확인 가이드 — 미니경리</title>
+  <meta name="description" content="미니경리에서 영수증·거래명세서 자동 인식을 위한 Google Gemini API 키 3분 무료 발급법, 프로그램 등록법, 내 키가 진짜 0원 무료(Free Tier) 상태인지·카드 자동결제가 묶여있지 않은지 100% 확인하는 상세 가이드." />
+  <meta name="keywords" content="미니경리, 제미나이 API 무료, Gemini API 키 발급, Google AI Studio 무료, 제미나이 API 요금 확인, Free Tier 무료 확인, API 자동결제 확인, AI 경리 프로그램 API 설정, 영수증 자동인식 AI, 무료 AI 경리" />
   <link rel="canonical" href="https://skydudals-hub.github.io/mold-erp-updates/api-guide.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="AI 경리 프로그램" />
-  <meta property="og:title" content="AI API 키 등록 및 무료 여부 100% 확인 가이드 — AI 경리 프로그램" />
-  <meta property="og:description" content="구글 Gemini API 키 발급부터 프로그램 등록, 내 키가 진짜 무료(0원)인지 확인하는 법까지 초보자 눈높이로 정리했습니다." />
+  <meta property="og:site_name" content="미니경리" />
+  <meta property="og:title" content="제미나이(Gemini) AI API 키 등록 · 무료(0원) 확인 가이드 — 미니경리" />
+  <meta property="og:description" content="미니경리에서 영수증·거래명세서 자동 인식을 위한 Google Gemini API 키 3분 무료 발급법, 프로그램 등록법, 내 키가 진짜 0원 무료(Free Tier) 상태인지·카드 자동결제가 묶여있지 않은지 100% 확인하는 상세 가이드." />
   <meta property="og:url" content="https://skydudals-hub.github.io/mold-erp-updates/api-guide.html" />
   <link rel="stylesheet" href="styles.css?v=20261211b" />
   <style>
@@ -110,12 +111,45 @@
       .step-card { padding: 20px 18px; }
     }
   </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "제미나이(Gemini) API 무료 등급으로 하루에 영수증을 몇 장 인식할 수 있나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "구글 정책에 따라 모델별 일일 무료 횟수가 제공되어 중소기업 일반 경리 업무(하루 10~30장)는 대부분 무료 등급만으로 충분합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "무료 등급(Free Tier) 한도를 초과하면 돈이 자동으로 결제되나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "신용카드가 등록되지 않은 Free 등급 키는 한도 초과 시 429 안내만 뜨고 절대 자동 결제되지 않으며 다음 날 자동 리셋됩니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "내 Gemini API 키가 무료인지 유료인지 어떻게 확인하나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Google AI Studio(aistudio.google.com/apikey)의 요금제(Plan/Tier) 열에 Free 표시와 Set up billing 링크가 남아 있으면 100% 무료 상태입니다."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
       <a class="brand-link" href="index.html">
-        <span>🏭 AI 경리 프로그램</span>
+        <span>🏭 미니경리</span>
         <span class="brand-badge">V1.9.12</span>
       </a>
       <nav class="nav-links">
@@ -175,7 +209,7 @@
       <!-- STEP 2 -->
       <article class="step-card">
         <span class="step-badge">STEP 2 · 30초 소요</span>
-        <h2>2. AI 경리 프로그램에 API 키 심기 (등록 & 연결 테스트)</h2>
+        <h2>2. 미니경리에 API 키 심기 (등록 & 연결 테스트)</h2>
         <ol style="padding-left:20px; color:#334155;">
           <li style="margin-bottom:8px;">프로그램을 실행(<code>실행하기.bat</code>)한 뒤 왼쪽 메뉴 맨 아래 <strong>[13. 회사정보·도장·백업]</strong>을 클릭합니다.</li>
           <li style="margin-bottom:8px;">화면 중간의 <strong>[AI 경리 비서 설정]</strong> 영역으로 내려갑니다.</li>
@@ -312,7 +346,7 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <strong>AI 경리 프로그램 공식 홈페이지</strong><br />
+        <strong>미니경리 (무료 AI 경리 프로그램) 공식 홈페이지</strong><br />
         Windows 11 단독 PC 무설치 포터블 에디션 · 최신 버전 V1.9.12
       </div>
       <div>
